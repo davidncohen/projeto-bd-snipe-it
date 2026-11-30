@@ -61,7 +61,12 @@ Acesse <http://localhost:8000> e faça login para confirmar que o sistema funcio
 
 Os scripts são em bash, então use o **Git Bash** (vem junto com o Git para Windows: <https://git-scm.com/download/win>).
 
-1. Instale e abra o **Docker Desktop** e espere aparecer "Engine running".
+Testado em 30/11/2026 num Windows 11 do grupo (Docker Desktop 4.101 com WSL 2, Python 3.15): mesmos números da
+execução no Ubuntu. Prints e conferência em `evidencias/06` a `09`.
+
+1. Instale o **Docker Desktop** escolhendo **All-users installation** e **WSL 2**. Se ele avisar que falta o WSL,
+   rode `wsl --install` num PowerShell como administrador e reinicie o computador.
+   Abra o Docker Desktop e espere aparecer "Engine running".
 2. Instale o **Python 3** (<https://www.python.org/downloads/>, marque "Add python.exe to PATH").
 3. Abra o **Git Bash** na pasta do repositório (botão direito na pasta → "Open Git Bash here") e rode:
 
