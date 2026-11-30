@@ -1,0 +1,19 @@
+Execução no Windows do grupo (30/11/2026)
+Máquina: DESKTOP-RF87US4 · Windows 11 · Docker Desktop 4.101.0 (Docker 29.10.1, Compose v5.8.1) com WSL 2 · Python 3.15
+
+./scripts/setup_docker.sh
+  imagens snipe/snipe-it:v8.8.4 e mysql:8.0 baixadas; containers db (healthy) e app (started)
+  carga: companies 4, locations 17, departments 12, manufacturers 15, suppliers 18,
+         categories 16, status_labels 6, models 55, users 601, assets 4000,
+         maintenances 720, licenses 30, accessories 25, consumables 25, action_logs 26472
+
+Conferência pela aplicação (http://localhost:8000, API /api/v1):
+  ativos por status: Pronto para uso 3231, Pendente 219, Arquivado 193,
+                     Em manutenção 187, Extraviado 73, Descartado 47  -> total 3950
+  painel "Assets": 3710 (= 3950 - 240 arquivados/descartados)
+  pessoas: 573 (572 colaboradores + admin); 12 departamentos com as mesmas contagens
+  C2: 6 colaboradores sem equipamento (2 Atendimento, 1 TI, 1 Jurídico, 1 P&D, 1 Compras)
+  C3: PAT-003272 Dell Monitor Ultra 691, valor 2037.62, manutenções 630.57 + 496.38 = 1126.95 (55,3%)
+  C4: PAT-000160 Apple Tablet Plus 632, com Maria Luísa Borges, garantia até 2026-11-30
+
+Resultado: mesmos números da execução descrita no relatório (seed 2026).
