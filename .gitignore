@@ -1,0 +1,5 @@
+.env
+.venv/
+snipe-it/
+__pycache__/
+*.pyc
