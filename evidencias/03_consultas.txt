@@ -1,0 +1,167 @@
++----------------+------------+------------+-------------+-------------+
+| categoria      | fabricante | qtd_ativos | valor_total | custo_medio |
++----------------+------------+------------+-------------+-------------+
+| Servidor       | Lenovo     |        197 |  7516753.86 |    38156.11 |
+| Servidor       | Dell       |        191 |  7389207.87 |    38686.95 |
+| Servidor       | HP         |         73 |  2894386.11 |    39649.12 |
+| Switch de rede | Cisco      |        189 |  1736314.98 |     9186.85 |
+| Desktop        | Lenovo     |        236 |  1239457.09 |     5251.94 |
+| Desktop        | HP         |        220 |  1159231.01 |     5269.23 |
+| Notebook       | Dell       |        142 |  1079784.14 |     7604.11 |
+| Notebook       | Lenovo     |        133 |  1052958.71 |     7916.98 |
+| Notebook       | HP         |        128 |  1050919.40 |     8210.31 |
+| Impressora     | Brother    |        195 |   994208.98 |     5098.51 |
++----------------+------------+------------+-------------+-------------+
++----------------------------+---------------+-----------------+
+| departamento               | colaboradores | sem_equipamento |
++----------------------------+---------------+-----------------+
+| Atendimento                |            37 |               2 |
+| Compras                    |            48 |               1 |
+| Jurídico                   |            46 |               1 |
+| Pesquisa e Desenvolvimento |            55 |               1 |
+| Tecnologia da Informação   |            48 |               1 |
+| Comercial                  |            38 |               0 |
+| Diretoria                  |            53 |               0 |
+| Financeiro                 |            54 |               0 |
+| Logística                  |            45 |               0 |
+| Marketing                  |            53 |               0 |
+| Operações                  |            45 |               0 |
+| Recursos Humanos           |            50 |               0 |
++----------------------------+---------------+-----------------+
++------------+-----------------------------------+--------------+------------------+-----------------+--------------+
+| asset_tag  | modelo                            | valor_compra | total_manutencao | qtd_manutencoes | pct_do_valor |
++------------+-----------------------------------+--------------+------------------+-----------------+--------------+
+| PAT-003272 | Dell Monitor Ultra 691            |      2037.62 |          1126.95 |               2 |         55.3 |
+| PAT-000107 | Apple Celular Plus 658            |      1732.56 |           816.16 |               2 |         47.1 |
+| PAT-001907 | HP Monitor Max 114                |      1723.27 |           724.81 |               2 |         42.1 |
+| PAT-000559 | TP-Link Switch de rede Max 412    |      8253.06 |          3304.69 |               2 |         40.0 |
+| PAT-003661 | Lenovo Monitor Lite 661           |      1358.00 |           505.73 |               4 |         37.2 |
+| PAT-002526 | Lenovo Tablet Max 543             |      5184.32 |          1916.42 |               2 |         37.0 |
+| PAT-001997 | Lenovo Desktop Business 539       |      4123.82 |          1509.68 |               2 |         36.6 |
+| PAT-000656 | HP Impressora Business 659        |      4373.27 |          1590.67 |               2 |         36.4 |
+| PAT-001826 | Lenovo Notebook Plus 884          |      6907.42 |          2438.27 |               2 |         35.3 |
+| PAT-001581 | HP Impressora Business 659        |      3875.98 |          1356.08 |               1 |         35.0 |
+| PAT-000327 | Lenovo Notebook Business 630      |      7843.17 |          2741.74 |               1 |         35.0 |
+| PAT-003143 | HP Desktop Max 165                |      4829.47 |          1685.36 |               1 |         34.9 |
+| PAT-002811 | Dell Notebook Lite 924            |      9319.14 |          3250.71 |               1 |         34.9 |
+| PAT-003256 | Lenovo Servidor Lite 304          |     54174.79 |         18877.13 |               2 |         34.8 |
+| PAT-001684 | Apple Tablet Plus 632             |      3369.55 |          1172.67 |               1 |         34.8 |
+| PAT-000712 | HP Desktop Max 165                |      6999.54 |          2426.37 |               2 |         34.7 |
+| PAT-002535 | Lenovo Desktop Max 334            |      3529.78 |          1225.26 |               1 |         34.7 |
+| PAT-000577 | Cisco Switch de rede Lite 535     |      5866.39 |          2027.24 |               1 |         34.6 |
+| PAT-003271 | Lenovo Servidor Max 577           |     43465.41 |         15057.85 |               1 |         34.6 |
+| PAT-000491 | HP Monitor Max 114                |      1017.26 |           352.34 |               1 |         34.6 |
+| PAT-000285 | Dell Notebook Business 753        |     10829.50 |          3722.69 |               2 |         34.4 |
+| PAT-000072 | Dell Desktop Lite 568             |      3903.24 |          1329.69 |               1 |         34.1 |
+| PAT-002703 | Cisco Switch de rede Business 323 |     14560.07 |          4969.49 |               1 |         34.1 |
+| PAT-002132 | Brother Impressora Ultra 998      |      1851.33 |           629.05 |               1 |         34.0 |
+| PAT-000128 | Lenovo Notebook Plus 884          |     10265.99 |          3477.20 |               1 |         33.9 |
+| PAT-000042 | HP Monitor Max 114                |      1369.37 |           461.27 |               1 |         33.7 |
+| PAT-002879 | Dell Monitor Max 192              |      2252.78 |           758.04 |               2 |         33.6 |
+| PAT-000279 | Lenovo Desktop Business 539       |      6801.18 |          2286.25 |               1 |         33.6 |
+| PAT-003202 | Lenovo Servidor Max 577           |     36768.98 |         12364.21 |               1 |         33.6 |
+| PAT-000144 | Apple Tablet Pro 208              |      5558.64 |          1861.09 |               1 |         33.5 |
+| PAT-002462 | Dell Notebook Lite 924            |     11655.79 |          3896.17 |               1 |         33.4 |
+| PAT-003302 | Dell Notebook Business 753        |      9755.93 |          3240.62 |               1 |         33.2 |
+| PAT-002696 | Lenovo Servidor Lite 304          |     15783.62 |          5220.30 |               2 |         33.1 |
+| PAT-003153 | Brother Impressora Ultra 293      |      6912.73 |          2280.81 |               1 |         33.0 |
+| PAT-001561 | Motorola Celular Ultra 171        |      3580.47 |          1176.51 |               1 |         32.9 |
+| PAT-000252 | Lenovo Monitor Lite 661           |      1652.38 |           542.03 |               2 |         32.8 |
+| PAT-003933 | Epson Impressora Plus 762         |      4822.81 |          1578.88 |               2 |         32.7 |
+| PAT-003320 | HP Desktop Ultra 903              |      2838.01 |           929.42 |               1 |         32.7 |
+| PAT-003257 | Lenovo Servidor Max 577           |     42642.32 |         13921.43 |               1 |         32.6 |
+| PAT-003385 | Motorola Celular Lite 569         |      6564.38 |          2138.38 |               1 |         32.6 |
+| PAT-003296 | Dell Monitor Max 192              |      1120.11 |           364.03 |               1 |         32.5 |
+| PAT-001970 | Motorola Celular Business 311     |      2979.75 |           967.10 |               2 |         32.5 |
+| PAT-003401 | Lenovo Notebook Business 630      |     10391.15 |          3380.82 |               1 |         32.5 |
+| PAT-001533 | HP Notebook Lite 568              |      6500.81 |          2108.28 |               1 |         32.4 |
+| PAT-002906 | Brother Impressora Business 959   |      3345.77 |          1082.74 |               1 |         32.4 |
+| PAT-001046 | Lenovo Servidor Business 569      |     37878.56 |         12244.37 |               1 |         32.3 |
+| PAT-001738 | Motorola Celular Business 311     |      2522.39 |           811.49 |               1 |         32.2 |
+| PAT-002655 | Dell Monitor Ultra 477            |      2777.56 |           893.44 |               1 |         32.2 |
+| PAT-002555 | Apple Tablet Lite 619             |      3928.17 |          1256.66 |               2 |         32.0 |
+| PAT-002629 | Lenovo Monitor Business 357       |      2417.80 |           774.36 |               1 |         32.0 |
+| PAT-000014 | Lenovo Tablet Max 543             |      4281.69 |          1368.15 |               1 |         32.0 |
+| PAT-002176 | Dell Servidor Max 988             |     18487.93 |          5920.81 |               1 |         32.0 |
+| PAT-001469 | Dell Desktop Lite 568             |      2513.67 |           802.49 |               1 |         31.9 |
+| PAT-000215 | HP Servidor Business 374          |     55270.30 |         17631.95 |               1 |         31.9 |
+| PAT-002700 | HP Monitor Pro 299                |      2884.98 |           918.39 |               1 |         31.8 |
+| PAT-000182 | HP Desktop Ultra 903              |      6957.31 |          2214.91 |               2 |         31.8 |
+| PAT-001215 | Samsung Monitor Max 433           |      2320.82 |           735.26 |               2 |         31.7 |
+| PAT-003747 | Samsung Tablet Business 587       |      5664.88 |          1797.75 |               1 |         31.7 |
+| PAT-000846 | HP Notebook Lite 568              |      7531.56 |          2383.58 |               1 |         31.6 |
+| PAT-000175 | Lenovo Desktop Business 539       |      4543.01 |          1434.08 |               1 |         31.6 |
+| PAT-000963 | Epson Impressora Plus 762         |      3790.43 |          1189.51 |               1 |         31.4 |
+| PAT-001024 | HP Notebook Lite 568              |     11845.81 |          3703.87 |               1 |         31.3 |
+| PAT-000680 | Lenovo Servidor Max 577           |     25204.43 |          7894.27 |               1 |         31.3 |
+| PAT-000059 | Lenovo Servidor Lite 304          |     23975.30 |          7501.21 |               1 |         31.3 |
+| PAT-003942 | HP Desktop Max 165                |      2719.97 |           848.87 |               1 |         31.2 |
+| PAT-000045 | Dell Servidor Business 364        |     22856.93 |          7129.88 |               1 |         31.2 |
+| PAT-000814 | Brother Impressora Ultra 293      |      5994.36 |          1867.36 |               1 |         31.2 |
+| PAT-002474 | Samsung Monitor Max 685           |      3164.40 |           985.29 |               1 |         31.1 |
+| PAT-000256 | Samsung Tablet Business 587       |      1634.74 |           507.45 |               1 |         31.0 |
+| PAT-003254 | Lenovo Servidor Max 577           |     40368.08 |         12499.30 |               1 |         31.0 |
+| PAT-000851 | Lenovo Servidor Lite 304          |     30073.10 |          9315.88 |               1 |         31.0 |
+| PAT-001039 | HP Impressora Plus 353            |      4071.79 |          1257.95 |               1 |         30.9 |
+| PAT-001528 | Apple Celular Business 234        |      3680.86 |          1131.33 |               1 |         30.7 |
+| PAT-002833 | Apple Celular Pro 527             |      1476.07 |           452.09 |               1 |         30.6 |
+| PAT-000529 | Motorola Celular Business 311     |      4262.09 |          1302.23 |               2 |         30.6 |
+| PAT-003515 | Lenovo Notebook Business 630      |     10980.18 |          3358.40 |               1 |         30.6 |
+| PAT-001503 | HP Monitor Max 114                |      2787.13 |           852.48 |               1 |         30.6 |
+| PAT-002391 | Cisco Switch de rede Lite 535     |      4055.23 |          1240.15 |               2 |         30.6 |
+| PAT-002343 | Lenovo Desktop Business 539       |      4137.94 |          1259.96 |               1 |         30.4 |
+| PAT-002624 | Dell Notebook Lite 924            |      6452.72 |          1952.43 |               1 |         30.3 |
+| PAT-003107 | HP Monitor Max 114                |      1915.72 |           579.54 |               1 |         30.3 |
+| PAT-001753 | Motorola Celular Business 311     |      1514.47 |           456.90 |               1 |         30.2 |
+| PAT-000683 | Dell Monitor Ultra 691            |      2102.27 |           635.50 |               1 |         30.2 |
+| PAT-000041 | Dell Desktop Lite 568             |      4124.81 |          1246.66 |               1 |         30.2 |
++------------+-----------------------------------+--------------+------------------+-----------------+--------------+
++------------+--------------------------------+-------------------------+--------------+----------------+
+| asset_tag  | modelo                         | responsavel             | fim_garantia | dias_restantes |
++------------+--------------------------------+-------------------------+--------------+----------------+
+| PAT-000160 | Apple Tablet Plus 632          | Maria Luísa Borges      | 2026-11-30   |              0 |
+| PAT-000628 | Lenovo Monitor Business 357    | Evelyn Fogaça           | 2026-12-02   |              2 |
+| PAT-003078 | Cisco Switch de rede Lite 535  | Eduardo Novais          | 2026-12-02   |              2 |
+| PAT-001349 | Lenovo Monitor Lite 661        | Stella Moreira          | 2026-12-03   |              3 |
+| PAT-001847 | TP-Link Switch de rede Max 412 | Emanuella Nogueira      | 2026-12-03   |              3 |
+| PAT-002824 | Dell Monitor Ultra 477         | João Guilherme Peixoto  | 2026-12-03   |              3 |
+| PAT-003049 | Lenovo Servidor Business 569   | Isabelly da Mota        | 2026-12-03   |              3 |
+| PAT-001023 | Dell Desktop Pro 670           | Erick Monteiro          | 2026-12-04   |              4 |
+| PAT-001863 | Lenovo Servidor Max 577        | Eduarda Carvalho        | 2026-12-05   |              5 |
+| PAT-003471 | Dell Desktop Lite 568          | Luana da Luz            | 2026-12-05   |              5 |
++------------+--------------------------------+-------------------------+--------------+----------------+
++-----------------------------------+----------------+--------+
+| modelo                            | categoria      | em_uso |
++-----------------------------------+----------------+--------+
+| Lenovo Monitor Max 790            | Monitor        |     68 |
+| HP Desktop Ultra 903              | Desktop        |     62 |
+| Apple Notebook Lite 780           | Notebook       |     60 |
+| Lenovo Desktop Business 786       | Desktop        |     60 |
+| Motorola Celular Lite 569         | Celular        |     59 |
+| HP Notebook Lite 568              | Notebook       |     55 |
+| Dell Monitor Ultra 477            | Monitor        |     53 |
+| Cisco Switch de rede Business 323 | Switch de rede |     51 |
+| Cisco Switch de rede Lite 535     | Switch de rede |     51 |
+| Dell Servidor Max 988             | Servidor       |     51 |
+| Lenovo Notebook Plus 884          | Notebook       |     51 |
+| Dell Desktop Lite 568             | Desktop        |     50 |
+| Apple Tablet Pro 208              | Tablet         |     49 |
+| Dell Notebook Lite 924            | Notebook       |     49 |
+| Samsung Celular Lite 761          | Celular        |     49 |
+| HP Desktop Max 165                | Desktop        |     48 |
+| HP Servidor Business 374          | Servidor       |     48 |
+| Samsung Monitor Max 685           | Monitor        |     48 |
+| Dell Desktop Pro 670              | Desktop        |     47 |
+| Epson Impressora Plus 762         | Impressora     |     47 |
+| HP Impressora Business 659        | Impressora     |     47 |
+| Lenovo Desktop Max 334            | Desktop        |     47 |
+| Lenovo Servidor Max 577           | Servidor       |     47 |
+| Lenovo Tablet Max 543             | Tablet         |     47 |
+| Apple Celular Pro 527             | Celular        |     46 |
+| Dell Monitor Max 192              | Monitor        |     46 |
+| Dell Notebook Business 753        | Notebook       |     46 |
+| HP Desktop Max 287                | Desktop        |     46 |
+| HP Impressora Plus 353            | Impressora     |     46 |
+| Lenovo Desktop Business 539       | Desktop        |     46 |
+| Lenovo Monitor Lite 661           | Monitor        |     46 |
++-----------------------------------+----------------+--------+

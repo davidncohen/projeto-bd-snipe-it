@@ -1,0 +1,41 @@
++----------------------+-----+
+| verificacao          | qtd |
++----------------------+-----+
+| assets sem modelo    |   0 |
+| assets sem status    |   0 |
+| models sem categoria |   0 |
++----------------------+-----+
++---------------+-----------------+-----+
+| TABLE_NAME    | CONSTRAINT_TYPE | qtd |
++---------------+-----------------+-----+
+| assets        | CHECK           |   3 |
+| assets        | FOREIGN KEY     |   8 |
+| assets        | PRIMARY KEY     |   1 |
+| assets        | UNIQUE          |   1 |
+| maintenances  | CHECK           |   2 |
+| maintenances  | FOREIGN KEY     |   2 |
+| maintenances  | PRIMARY KEY     |   1 |
+| models        | FOREIGN KEY     |   2 |
+| models        | PRIMARY KEY     |   1 |
+| status_labels | PRIMARY KEY     |   1 |
+| status_labels | UNIQUE          |   1 |
++---------------+-----------------+-----+
+ERROR 1452 (23000) at line 6: Cannot add or update a child row: a foreign key constraint fails (`snipeit_proposta`.`assets`, CONSTRAINT `fk_assets_model` FOREIGN KEY (`model_id`) REFERENCES `models` (`id`) ON DELETE RESTRICT)
+ERROR 1062 (23000) at line 9: Duplicate entry 'PAT-000002-1' for key 'assets.uq_assets_asset_tag_ativo'
+ERROR 3819 (HY000) at line 12: Check constraint 'ck_assets_custo' is violated.
+ERROR 3819 (HY000) at line 15: Check constraint 'ck_assets_uma_custodia' is violated.
+ERROR 1451 (23000) at line 18: Cannot delete or update a parent row: a foreign key constraint fails (`snipeit_proposta`.`assets`, CONSTRAINT `fk_assets_model` FOREIGN KEY (`model_id`) REFERENCES `models` (`id`) ON DELETE RESTRICT)
+ERROR 3819 (HY000) at line 21: Check constraint 'ck_maint_datas' is violated.
++------------+----------+
+| asset_tag  | excluido |
++------------+----------+
+| PAT-003906 |        1 |
+| PAT-003906 |        0 |
++------------+----------+
++-----+------------+-------------------+-------------------+
+| id  | asset_tag  | contador_derivado | contador_original |
++-----+------------+-------------------+-------------------+
+|   7 | PAT-000007 |                 8 |                 8 |
+| 106 | PAT-000106 |                 8 |                 8 |
+| 153 | PAT-000153 |                 8 |                 8 |
++-----+------------+-------------------+-------------------+

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1664 680" width="1664" height="600" aria-label="Diagrama ER do núcleo do Snipe-IT: assets no centro, ligado a models, status_labels, suppliers, locations e users; models ligado a categories e manufacturers; users ligado a departments e locations; maintenances e a custódia de assets são polimórficas" font-family="Inter, Arial, sans-serif">
+<defs>
+<marker id="n" viewBox="-20 -12 22 24" refX="0" refY="0" markerWidth="22" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M-18,0 L0,-10 M-18,0 L0,0 M-18,0 L0,10" stroke="#4A5568" stroke-width="2.5" fill="none"/></marker>
+<marker id="u" viewBox="-20 -12 22 24" refX="0" refY="0" markerWidth="22" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M-8,-10 V10 M-14,-10 V10" stroke="#4A5568" stroke-width="2.5" fill="none"/></marker>
+<marker id="nr" viewBox="-20 -12 22 24" refX="0" refY="0" markerWidth="22" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M-18,0 L0,-10 M-18,0 L0,0 M-18,0 L0,10" stroke="#B03A2E" stroke-width="2.5" fill="none"/></marker>
+<marker id="ur" viewBox="-20 -12 22 24" refX="0" refY="0" markerWidth="22" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M-8,-10 V10 M-14,-10 V10" stroke="#B03A2E" stroke-width="2.5" fill="none"/></marker>
+</defs>
+<path d="M380,240 H340 V77 H300" fill="none" stroke="#4A5568" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#u)"/>
+<path d="M380,330 H340 V549 H300" fill="none" stroke="#4A5568" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#u)"/>
+<path d="M760,285 H680" fill="none" stroke="#4A5568" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#u)"/>
+<path d="M930,444 V520" fill="none" stroke="#4A5568" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#u)"/>
+<path d="M760,420 H720 V559 H680" fill="none" stroke="#4A5568" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#u)"/>
+<path d="M1100,330 H1470" fill="none" stroke="#4A5568" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#u)"/>
+<path d="M1430,59 H1470" fill="none" stroke="#4A5568" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#u)"/>
+<path d="M1380,226 V258 H1567 V290" fill="none" stroke="#4A5568" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#u)"/>
+<path d="M1100,180 H1125 V113 H1150" fill="none" stroke="#B03A2E" stroke-width="3" stroke-dasharray="10 7" marker-start="url(#nr)" marker-end="url(#ur)"/>
+<path d="M1150,555 H1125 V400 H1100" fill="none" stroke="#B03A2E" stroke-width="3" stroke-dasharray="10 7" marker-start="url(#nr)" marker-end="url(#ur)"/>
+<rect x="0" y="0" width="300" height="154" rx="10" fill="#FFFFFF" stroke="#AAB6C4" stroke-width="2"/>
+<path d="M0,10 a10,10 0 0 1 10,-10 h280 a10,10 0 0 1 10,10 v36 h-300 z" fill="#13233F"/>
+<text x="150.0" y="31" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">categories</text>
+<text x="14" y="71" font-size="15" font-weight="700" fill="#E8A33D">PK</text>
+<text x="50" y="71" font-size="20" font-weight="700" fill="#1B2333">id</text>
+<line x1="0" y1="82" x2="300" y2="82" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="50" y="107" font-size="20" fill="#1B2333">name</text>
+<line x1="0" y1="118" x2="300" y2="118" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="50" y="143" font-size="20" fill="#1B2333">category_type</text>
+<rect x="0" y="490" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#AAB6C4" stroke-width="2"/>
+<path d="M0,500 a10,10 0 0 1 10,-10 h280 a10,10 0 0 1 10,10 v36 h-300 z" fill="#13233F"/>
+<text x="150.0" y="521" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">manufacturers</text>
+<text x="14" y="561" font-size="15" font-weight="700" fill="#E8A33D">PK</text>
+<text x="50" y="561" font-size="20" font-weight="700" fill="#1B2333">id</text>
+<line x1="0" y1="572" x2="300" y2="572" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="50" y="597" font-size="20" fill="#1B2333">name</text>
+<rect x="380" y="190" width="300" height="190" rx="10" fill="#FFFFFF" stroke="#AAB6C4" stroke-width="2"/>
+<path d="M380,200 a10,10 0 0 1 10,-10 h280 a10,10 0 0 1 10,10 v36 h-300 z" fill="#13233F"/>
+<text x="530.0" y="221" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">models</text>
+<text x="394" y="261" font-size="15" font-weight="700" fill="#E8A33D">PK</text>
+<text x="430" y="261" font-size="20" font-weight="700" fill="#1B2333">id</text>
+<line x1="380" y1="272" x2="680" y2="272" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="430" y="297" font-size="20" fill="#1B2333">name</text>
+<line x1="380" y1="308" x2="680" y2="308" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="394" y="333" font-size="15" font-weight="700" fill="#6B7684">FK</text>
+<text x="430" y="333" font-size="20" font-style="italic" fill="#1B2333">category_id</text>
+<line x1="380" y1="344" x2="680" y2="344" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="394" y="369" font-size="15" font-weight="700" fill="#6B7684">FK</text>
+<text x="430" y="369" font-size="20" font-style="italic" fill="#1B2333">manufacturer_id</text>
+<rect x="760" y="110" width="340" height="334" rx="10" fill="#FFFFFF" stroke="#E8A33D" stroke-width="3"/>
+<path d="M760,120 a10,10 0 0 1 10,-10 h320 a10,10 0 0 1 10,10 v36 h-340 z" fill="#E8A33D"/>
+<text x="930.0" y="141" text-anchor="middle" font-size="23" font-weight="700" fill="#13233F">assets</text>
+<text x="774" y="181" font-size="15" font-weight="700" fill="#E8A33D">PK</text>
+<text x="810" y="181" font-size="20" font-weight="700" fill="#1B2333">id</text>
+<line x1="760" y1="192" x2="1100" y2="192" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="810" y="217" font-size="20" fill="#1B2333">asset_tag</text>
+<line x1="760" y1="228" x2="1100" y2="228" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="774" y="253" font-size="15" font-weight="700" fill="#6B7684">FK</text>
+<text x="810" y="253" font-size="20" font-style="italic" fill="#1B2333">model_id</text>
+<line x1="760" y1="264" x2="1100" y2="264" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="774" y="289" font-size="15" font-weight="700" fill="#6B7684">FK</text>
+<text x="810" y="289" font-size="20" font-style="italic" fill="#1B2333">status_id</text>
+<line x1="760" y1="300" x2="1100" y2="300" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="774" y="325" font-size="15" font-weight="700" fill="#6B7684">FK</text>
+<text x="810" y="325" font-size="20" font-style="italic" fill="#1B2333">supplier_id</text>
+<line x1="760" y1="336" x2="1100" y2="336" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="774" y="361" font-size="15" font-weight="700" fill="#6B7684">FK</text>
+<text x="810" y="361" font-size="20" font-style="italic" fill="#1B2333">location_id</text>
+<line x1="760" y1="372" x2="1100" y2="372" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="774" y="397" font-size="15" font-weight="700" fill="#B03A2E">FK</text>
+<text x="810" y="397" font-size="20" font-style="italic" fill="#B03A2E">assigned_to</text>
+<line x1="760" y1="408" x2="1100" y2="408" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="810" y="433" font-size="20" fill="#1B2333">assigned_type</text>
+<rect x="760" y="520" width="340" height="154" rx="10" fill="#FFFFFF" stroke="#AAB6C4" stroke-width="2"/>
+<path d="M760,530 a10,10 0 0 1 10,-10 h320 a10,10 0 0 1 10,10 v36 h-340 z" fill="#13233F"/>
+<text x="930.0" y="551" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">status_labels</text>
+<text x="774" y="591" font-size="15" font-weight="700" fill="#E8A33D">PK</text>
+<text x="810" y="591" font-size="20" font-weight="700" fill="#1B2333">id</text>
+<line x1="760" y1="602" x2="1100" y2="602" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="810" y="627" font-size="20" fill="#1B2333">name</text>
+<line x1="760" y1="638" x2="1100" y2="638" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="810" y="663" font-size="17" fill="#1B2333">deployable · pending · archived</text>
+<rect x="380" y="500" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#AAB6C4" stroke-width="2"/>
+<path d="M380,510 a10,10 0 0 1 10,-10 h280 a10,10 0 0 1 10,10 v36 h-300 z" fill="#13233F"/>
+<text x="530.0" y="531" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">suppliers</text>
+<text x="394" y="571" font-size="15" font-weight="700" fill="#E8A33D">PK</text>
+<text x="430" y="571" font-size="20" font-weight="700" fill="#1B2333">id</text>
+<line x1="380" y1="582" x2="680" y2="582" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="430" y="607" font-size="20" fill="#1B2333">name</text>
+<rect x="1150" y="0" width="280" height="226" rx="10" fill="#FFFFFF" stroke="#AAB6C4" stroke-width="2"/>
+<path d="M1150,10 a10,10 0 0 1 10,-10 h260 a10,10 0 0 1 10,10 v36 h-280 z" fill="#13233F"/>
+<text x="1290.0" y="31" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">users</text>
+<text x="1164" y="71" font-size="15" font-weight="700" fill="#E8A33D">PK</text>
+<text x="1200" y="71" font-size="20" font-weight="700" fill="#1B2333">id</text>
+<line x1="1150" y1="82" x2="1430" y2="82" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="1200" y="107" font-size="20" fill="#1B2333">username</text>
+<line x1="1150" y1="118" x2="1430" y2="118" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="1164" y="143" font-size="15" font-weight="700" fill="#6B7684">FK</text>
+<text x="1200" y="143" font-size="20" font-style="italic" fill="#1B2333">department_id</text>
+<line x1="1150" y1="154" x2="1430" y2="154" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="1164" y="179" font-size="15" font-weight="700" fill="#6B7684">FK</text>
+<text x="1200" y="179" font-size="20" font-style="italic" fill="#1B2333">location_id</text>
+<line x1="1150" y1="190" x2="1430" y2="190" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="1164" y="215" font-size="15" font-weight="700" fill="#6B7684">FK</text>
+<text x="1200" y="215" font-size="20" font-style="italic" fill="#1B2333">manager_id</text>
+<rect x="1470" y="0" width="194" height="118" rx="10" fill="#FFFFFF" stroke="#AAB6C4" stroke-width="2"/>
+<path d="M1470,10 a10,10 0 0 1 10,-10 h174 a10,10 0 0 1 10,10 v36 h-194 z" fill="#13233F"/>
+<text x="1567.0" y="31" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">departments</text>
+<text x="1484" y="71" font-size="15" font-weight="700" fill="#E8A33D">PK</text>
+<text x="1520" y="71" font-size="20" font-weight="700" fill="#1B2333">id</text>
+<line x1="1470" y1="82" x2="1664" y2="82" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="1520" y="107" font-size="20" fill="#1B2333">name</text>
+<rect x="1470" y="290" width="194" height="154" rx="10" fill="#FFFFFF" stroke="#AAB6C4" stroke-width="2"/>
+<path d="M1470,300 a10,10 0 0 1 10,-10 h174 a10,10 0 0 1 10,10 v36 h-194 z" fill="#13233F"/>
+<text x="1567.0" y="321" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">locations</text>
+<text x="1484" y="361" font-size="15" font-weight="700" fill="#E8A33D">PK</text>
+<text x="1520" y="361" font-size="20" font-weight="700" fill="#1B2333">id</text>
+<line x1="1470" y1="372" x2="1664" y2="372" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="1520" y="397" font-size="20" fill="#1B2333">name</text>
+<line x1="1470" y1="408" x2="1664" y2="408" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="1484" y="433" font-size="15" font-weight="700" fill="#6B7684">FK</text>
+<text x="1520" y="433" font-size="20" font-style="italic" fill="#1B2333">parent_id</text>
+<rect x="1150" y="460" width="280" height="190" rx="10" fill="#FFFFFF" stroke="#AAB6C4" stroke-width="2"/>
+<path d="M1150,470 a10,10 0 0 1 10,-10 h260 a10,10 0 0 1 10,10 v36 h-280 z" fill="#13233F"/>
+<text x="1290.0" y="491" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">maintenances</text>
+<text x="1164" y="531" font-size="15" font-weight="700" fill="#E8A33D">PK</text>
+<text x="1200" y="531" font-size="20" font-weight="700" fill="#1B2333">id</text>
+<line x1="1150" y1="542" x2="1430" y2="542" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="1164" y="567" font-size="15" font-weight="700" fill="#B03A2E">FK</text>
+<text x="1200" y="567" font-size="20" font-style="italic" fill="#B03A2E">item_id</text>
+<line x1="1150" y1="578" x2="1430" y2="578" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="1200" y="603" font-size="20" fill="#1B2333">item_type</text>
+<line x1="1150" y1="614" x2="1430" y2="614" stroke="#E3E8EE" stroke-width="1.5"/>
+<text x="1200" y="639" font-size="20" fill="#1B2333">cost</text>
+<text x="1285" y="315" text-anchor="middle" font-size="16" fill="#6B7684">location_id</text>
+<line x1="0" y1="645" x2="46" y2="645" stroke="#4A5568" stroke-width="2.5"/><text x="58" y="651" font-size="17" fill="#1B2333">FK lógica (só convenção, nenhuma declarada)</text>
+<line x1="0" y1="672" x2="46" y2="672" stroke="#B03A2E" stroke-width="3" stroke-dasharray="10 7"/><text x="58" y="678" font-size="17" fill="#1B2333">polimórfica (*_id + *_type)</text>
+</svg>

@@ -1,0 +1,152 @@
++---------------+
+| total_tabelas |
++---------------+
+|            66 |
++---------------+
++-----------------+------------+
+| CONSTRAINT_TYPE | quantidade |
++-----------------+------------+
+| PRIMARY KEY     |         64 |
+| UNIQUE          |          8 |
+| FOREIGN KEY     |          1 |
++-----------------+------------+
++------------------------+-------------+-----------------------+-------------+
+| TABLE_NAME             | COLUMN_NAME | REFERENCED_TABLE_NAME | DELETE_RULE |
++------------------------+-------------+-----------------------+-------------+
+| telescope_entries_tags | entry_uuid  | telescope_entries     | CASCADE     |
++------------------------+-------------+-----------------------+-------------+
++---------------+----------------------+-----------------+-------------+
+| TABLE_NAME    | COLUMN_NAME          | COLUMN_TYPE     | IS_NULLABLE |
++---------------+----------------------+-----------------+-------------+
+| accessories   | category_id          | int             | YES         |
+| accessories   | company_id           | int unsigned    | YES         |
+| accessories   | created_by           | int             | YES         |
+| accessories   | default_supplier_id  | int             | YES         |
+| accessories   | location_id          | int             | YES         |
+| accessories   | manufacturer_id      | int             | YES         |
+| action_logs   | accepted_id          | int             | YES         |
+| action_logs   | company_id           | int             | YES         |
+| action_logs   | created_by           | int             | YES         |
+| action_logs   | item_id              | int             | NO          |
+| action_logs   | location_id          | int             | YES         |
+| action_logs   | order_item_id        | bigint unsigned | YES         |
+| action_logs   | target_id            | int             | YES         |
+| action_logs   | thread_id            | int             | YES         |
+| assets        | assigned_to          | int             | YES         |
+| assets        | company_id           | int unsigned    | YES         |
+| assets        | created_by           | int             | YES         |
+| assets        | location_id          | int             | YES         |
+| assets        | model_id             | int             | YES         |
+| assets        | rtd_location_id      | int             | YES         |
+| assets        | status_id            | int             | YES         |
+| assets        | supplier_id          | int             | YES         |
+| categories    | created_by           | int             | YES         |
+| companies     | created_by           | bigint unsigned | YES         |
+| companies     | parent_id            | bigint unsigned | YES         |
+| consumables   | category_id          | int             | YES         |
+| consumables   | company_id           | int unsigned    | YES         |
+| consumables   | created_by           | int             | YES         |
+| consumables   | default_supplier_id  | int             | YES         |
+| consumables   | location_id          | int             | YES         |
+| consumables   | manufacturer_id      | int             | YES         |
+| departments   | company_id           | int             | YES         |
+| departments   | created_by           | int             | YES         |
+| departments   | location_id          | int             | YES         |
+| departments   | manager_id           | int             | YES         |
+| licenses      | category_id          | int             | YES         |
+| licenses      | company_id           | int unsigned    | YES         |
+| licenses      | created_by           | int             | YES         |
+| licenses      | depreciation_id      | int             | YES         |
+| licenses      | manufacturer_id      | int             | YES         |
+| licenses      | supplier_id          | int             | YES         |
+| locations     | company_id           | int unsigned    | YES         |
+| locations     | created_by           | int             | YES         |
+| locations     | manager_id           | int             | YES         |
+| locations     | parent_id            | int             | YES         |
+| maintenances  | checked_out_to_id    | bigint unsigned | YES         |
+| maintenances  | completed_by         | bigint unsigned | YES         |
+| maintenances  | created_by           | int             | YES         |
+| maintenances  | item_id              | int unsigned    | NO          |
+| maintenances  | maintenance_type_id  | bigint unsigned | YES         |
+| maintenances  | responsible_party_id | bigint unsigned | YES         |
+| maintenances  | supplier_id          | int             | YES         |
+| manufacturers | created_by           | int             | YES         |
+| models        | category_id          | int             | YES         |
+| models        | created_by           | int             | YES         |
+| models        | depreciation_id      | int             | YES         |
+| models        | fieldset_id          | int             | YES         |
+| models        | manufacturer_id      | int             | YES         |
+| status_labels | created_by           | int             | YES         |
+| suppliers     | created_by           | int             | YES         |
+| users         | created_by           | int             | YES         |
+| users         | department_id        | int             | YES         |
+| users         | legacy_company_id    | int unsigned    | YES         |
+| users         | location_id          | int             | YES         |
+| users         | manager_id           | int             | YES         |
++---------------+----------------------+-----------------+-------------+
++-------------+-----------------+---------+---------------+--------------+
+| TABLE_NAME  | COLUMN_NAME     | tipo_fk | tabela_pai    | tipo_pk      |
++-------------+-----------------+---------+---------------+--------------+
+| accessories | category_id     | int     | categories    | int unsigned |
+| accessories | created_by      | int     | users         | int unsigned |
+| accessories | location_id     | int     | locations     | int unsigned |
+| accessories | manufacturer_id | int     | manufacturers | int unsigned |
+| action_logs | company_id      | int     | companies     | int unsigned |
+| action_logs | created_by      | int     | users         | int unsigned |
+| action_logs | location_id     | int     | locations     | int unsigned |
+| assets      | created_by      | int     | users         | int unsigned |
+| assets      | location_id     | int     | locations     | int unsigned |
+| assets      | model_id        | int     | models        | int unsigned |
+| assets      | rtd_location_id | int     | locations     | int unsigned |
+| assets      | status_id       | int     | status_labels | int unsigned |
+| assets      | supplier_id     | int     | suppliers     | int unsigned |
+| consumables | category_id     | int     | categories    | int unsigned |
+| consumables | created_by      | int     | users         | int unsigned |
+| consumables | location_id     | int     | locations     | int unsigned |
+| consumables | manufacturer_id | int     | manufacturers | int unsigned |
+| departments | company_id      | int     | companies     | int unsigned |
+| departments | created_by      | int     | users         | int unsigned |
+| departments | location_id     | int     | locations     | int unsigned |
+| departments | manager_id      | int     | users         | int unsigned |
+| licenses    | category_id     | int     | categories    | int unsigned |
+| licenses    | created_by      | int     | users         | int unsigned |
+| licenses    | manufacturer_id | int     | manufacturers | int unsigned |
+| licenses    | supplier_id     | int     | suppliers     | int unsigned |
+| locations   | created_by      | int     | users         | int unsigned |
+| locations   | manager_id      | int     | users         | int unsigned |
+| models      | category_id     | int     | categories    | int unsigned |
+| models      | created_by      | int     | users         | int unsigned |
+| models      | manufacturer_id | int     | manufacturers | int unsigned |
+| users       | created_by      | int     | users         | int unsigned |
+| users       | department_id   | int     | departments   | int unsigned |
+| users       | location_id     | int     | locations     | int unsigned |
+| users       | manager_id      | int     | users         | int unsigned |
++-------------+-----------------+---------+---------------+--------------+
++------------------------+--------------------------------------------------+------------------------------------+
+| TABLE_NAME             | INDEX_NAME                                       | colunas                            |
++------------------------+--------------------------------------------------+------------------------------------+
+| asset_external_sources | aes_source_asset_id_unique                       | source,asset_id                    |
+| asset_external_sources | asset_external_sources_source_external_id_unique | source,external_id                 |
+| calendar_events        | calendar_events_source_unique                    | source_type,source_id,source_field |
+| company_user           | company_user_company_id_user_id_unique           | company_id,user_id                 |
+| oauth_device_codes     | oauth_device_codes_user_code_unique              | user_code                          |
+| saml_nonces            | saml_nonces_nonce_unique                         | nonce                              |
+| sync_adapter_instances | sync_adapter_instances_slug_unique               | slug                               |
+| telescope_entries      | telescope_entries_uuid_unique                    | uuid                               |
++------------------------+--------------------------------------------------+------------------------------------+
++--------------------+---------+
+| TABLE_COLLATION    | tabelas |
++--------------------+---------+
+| utf8mb4_unicode_ci |      64 |
+| NULL               |       2 |
++--------------------+---------+
++------------------+--------------------+
+| charset_servidor | collation_servidor |
++------------------+--------------------+
+| utf8mb4          | utf8mb4_0900_ai_ci |
++------------------+--------------------+
++---------------------+
+| colunas_varchar_191 |
++---------------------+
+|                  90 |
++---------------------+
