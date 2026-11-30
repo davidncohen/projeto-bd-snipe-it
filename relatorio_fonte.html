@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatório — Análise do Banco de Dados do Snipe-IT</title>
+<style>
+@page { size: A4; margin: 30mm 20mm 20mm 30mm; }
+body { font-family: "Liberation Sans", Arial, sans-serif; font-size: 12pt; line-height: 1.5; color: #000; }
+h1 { font-size: 12pt; font-weight: bold; text-transform: uppercase; margin: 18pt 0 8pt; break-after: avoid; }
+h2 { font-size: 12pt; font-weight: bold; margin: 14pt 0 6pt; break-after: avoid; }
+p { margin: 0 0 8pt; text-align: justify; text-indent: 1.25cm; }
+p.sem { text-indent: 0; }
+ul, ol { margin: 0 0 8pt 1.25cm; padding: 0; }
+li { margin-bottom: 3pt; text-align: justify; }
+code { font-family: "Liberation Mono", "Courier New", monospace; font-size: 10.5pt; }
+pre { font-family: "Liberation Mono", "Courier New", monospace; font-size: 9pt; line-height: 1.3; border: 0.5pt solid #000; padding: 6pt 8pt; margin: 4pt 0 10pt; white-space: pre-wrap; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 4pt; font-size: 10pt; line-height: 1.25; }
+th, td { border: 0.5pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { font-weight: bold; }
+td code { overflow-wrap: anywhere; }
+table.fixa { table-layout: fixed; }
+tr { break-inside: avoid; }
+td.n, th.n { text-align: right; }
+.legenda { font-size: 10pt; text-align: center; text-indent: 0; margin: 2pt 0 12pt; }
+.fonte { font-size: 10pt; text-indent: 0; margin: 0 0 12pt; }
+.fig { text-align: center; margin: 8pt 0 0; break-inside: avoid; }
+.fig img { max-width: 100%; }
+.capa { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; }
+.capa p { text-align: center; text-indent: 0; margin: 0; }
+.capa .titulo { font-weight: bold; font-size: 14pt; text-transform: uppercase; }
+.quebra { break-before: page; }
+.sumario p { text-indent: 0; margin: 0; }
+</style>
+</head>
+<body>
+<section class="capa">
+  <div>
+    <p><b>FUNDAÇÃO PAULO FEITOSA — FPFTECH</b></p>
+    <p><b>ENGENHARIA DE SOFTWARE</b></p>
+    <p>Banco de Dados</p>
+  </div>
+  <div>
+    <p>AARON CHRISTIAN</p>
+    <p>DANILO GAMA</p>
+    <p>DAVID COHEN</p>
+    <p>JOÃO VICTOR BARROS</p>
+    <p>JUCICLEY SANTOS</p>
+  </div>
+  <div>
+    <p class="titulo">Análise do banco de dados de uma plataforma real: Snipe-IT</p>
+    <p style="margin-top:12pt">Relatório do projeto prático, com as seis etapas pedidas no enunciado.</p>
+    <p style="margin-top:12pt">Professora: Andrezza de Melo Bonfim</p>
+    <p style="margin-top:12pt">Repositório: <a href="https://github.com/davidncohen/projeto-bd-snipe-it" style="color:#000;white-space:nowrap">https://github.com/davidncohen/projeto-bd-snipe-it</a></p>
+  </div>
+  <div>
+    <p>MANAUS – AM</p>
+    <p>2026</p>
+  </div>
+</section>
+
+<h1 style="margin-top:0">Sumário</h1>
+<div class="sumario">
+<p>1 A plataforma e o escopo</p>
+<p>2 Etapa 1 — Ambiente</p>
+<p>3 Etapa 2 — Esquema e diagrama ER</p>
+<p>4 Etapa 3 — Análise crítica</p>
+<p>5 Etapa 4 — Carga de dados</p>
+<p>6 Etapa 5 — Consultas e visões</p>
+<p>7 Etapa 6 — Proposta de melhoria</p>
+<p>8 O que a plataforma fez bem e o que faríamos diferente</p>
+<p>9 Repositório e fontes</p>
+</div>
+
+<h1>1 A plataforma e o escopo</h1>
+<p>Nós analisamos o <b>Snipe-IT v8.8.4</b>, um sistema web open source (PHP/Laravel) que a TI usa para controlar o patrimônio: quem está com cada equipamento, quanto custou, quando vence a garantia e o histórico de entregas e devoluções. O banco, em <b>MySQL 8</b>, tem <b>64 tabelas</b>. Seguindo o enunciado, trabalhamos com 15:</p>
+<ul>
+  <li><b>Patrimônio:</b> <code>assets</code>, <code>models</code>, <code>categories</code>, <code>manufacturers</code>, <code>status_labels</code>.</li>
+  <li><b>Organização:</b> <code>users</code>, <code>locations</code>, <code>companies</code>, <code>departments</code>, <code>suppliers</code>.</li>
+  <li><b>Histórico e outros itens:</b> <code>action_logs</code>, <code>maintenances</code>, <code>licenses</code>, <code>accessories</code>, <code>consumables</code>.</li>
+</ul>
+<p>A tabela <code>asset_maintenances</code> citada no anexo foi renomeada para <code>maintenances</code> nesta versão (<i>migration</i> de 2025), então analisamos esta.</p>
+
+<h1>2 Etapa 1 — Ambiente</h1>
+<p>Montamos o ambiente de dois jeitos, os dois com MySQL 8:</p>
+<ul>
+  <li><b>Docker Compose</b> (o caminho do repositório): <code>mysql:8.0</code> + imagem oficial <code>snipe/snipe-it:v8.8.4</code>. O script <code>scripts/setup_docker.sh</code> sobe tudo, espera as <i>migrations</i>, cria o administrador e carrega os dados. Rodamos esse caminho no computador Windows do grupo (Docker Desktop com WSL 2).</li>
+  <li><b>Instalação nativa</b> no Ubuntu 24.04 (<code>scripts/setup_nativo_ubuntu.sh</code>): MySQL 8.0.46 e PHP 8.3. Usamos primeiro, quando a rede bloqueava o Docker Hub.</li>
+</ul>
+<p>As duas execuções deram os mesmos números, porque o gerador usa semente fixa (2026):</p>
+<table>
+<tr><th>Conferência</th><th>Ubuntu (nativo)</th><th>Windows (Docker)</th></tr>
+<tr><td>Ativos / usuários / logs carregados</td><td>4.000 / 601 / 26.472</td><td>4.000 / 601 / 26.472</td></tr>
+<tr><td>Ativos não excluídos (soma dos 6 status)</td><td>3.950</td><td>3.950</td></tr>
+<tr><td>C2 – colaboradores sem equipamento</td><td>6</td><td>6</td></tr>
+<tr><td>C3 – PAT-003272, manutenções</td><td>1.126,95 (55,3%)</td><td>1.126,95 (55,3%)</td></tr>
+<tr><td>C4 – primeira garantia a vencer</td><td>PAT-000160, 30/11</td><td>PAT-000160, 30/11</td></tr>
+</table>
+<p>O painel do Snipe-IT mostra 3.710 ativos porque esconde os 240 com status “Arquivado” ou “Descartado”.</p>
+<p class="sem"><b>Problemas que resolvemos:</b></p>
+<ul>
+  <li>No Windows, o Docker Desktop exigiu o WSL e o recurso “Plataforma de Máquina Virtual”: instalamos como administrador (<code>wsl --install</code>) e reiniciamos. A carga também pediu Python 3.9+, que instalamos.</li>
+  <li>Pelo endereço <code>127.0.0.1</code> a aplicação dava <code>400 Bad Request</code>: o Laravel só aceita o host do <code>APP_URL</code>, então usamos <code>localhost:8000</code>.</li>
+  <li>Toda página redirecionava para <code>/setup</code>: o Snipe-IT exige um usuário e uma linha em <code>settings</code>. O script cria os dois.</li>
+</ul>
+<div class="fig"><img src="../evidencias/06_windows_dashboard.jpg" style="width:12cm"></div>
+<p class="legenda">Figura 1 – Snipe-IT rodando no Docker, no Windows do grupo, com os nossos dados</p>
+
+<h1 class="quebra">3 Etapa 2 — Esquema e diagrama ER</h1>
+<p>Extraímos o DDL real (<code>docs/ddl_original_15_tabelas.sql</code>) e consultamos o <code>information_schema</code>. <b>Nenhuma das 15 tabelas declara chave estrangeira</b>, então identificamos os relacionamentos pelas colunas <code>*_id</code> e os conferimos no código da aplicação (<code>belongsTo</code>/<code>morphTo</code>).</p>
+<div class="fig"><img src="../docs/diagrama_er.png" style="width:100%"></div>
+<p class="legenda">Figura 2 – Diagrama ER das 15 tabelas. Tracejado: FK lógica (não declarada). Vermelho: relacionamento polimórfico (<code>*_type</code> + <code>*_id</code>). Versão vetorial em <code>docs/diagrama_er.svg</code>.</p>
+<table>
+<tr><th style="width:21%">Tabela</th><th style="width:33%">Finalidade</th><th>Relacionamentos (PK = <code>id</code> em todas)</th></tr>
+<tr><td><code>assets</code></td><td>Cada equipamento: etiqueta, série, compra, garantia, situação.</td><td>N:1 com <code>models</code>, <code>status_labels</code>, <code>suppliers</code>, <code>locations</code>, <code>companies</code>; custódia polimórfica (<code>assigned_to</code> + <code>assigned_type</code>) para usuário, local ou outro ativo.</td></tr>
+<tr><td><code>models</code></td><td>Catálogo de modelos de equipamento.</td><td>N:1 com <code>manufacturers</code> e <code>categories</code>; 1:N com <code>assets</code>.</td></tr>
+<tr><td><code>categories</code></td><td>Classifica modelos, licenças, acessórios e consumíveis.</td><td>1:N com <code>models</code>, <code>licenses</code>, <code>accessories</code>, <code>consumables</code>.</td></tr>
+<tr><td><code>status_labels</code></td><td>Situação do ativo (pronto, pendente, arquivado...).</td><td>1:N com <code>assets</code>.</td></tr>
+<tr><td><code>users</code></td><td>Colaboradores e operadores do sistema.</td><td>N:1 com <code>departments</code> e <code>locations</code>; gestor (<code>manager_id</code>); N:N com <code>companies</code>.</td></tr>
+<tr><td><code>locations</code></td><td>Sedes, filiais, prédios, almoxarifados.</td><td>Hierarquia (<code>parent_id</code>); N:1 com <code>companies</code>.</td></tr>
+<tr><td><code>action_logs</code></td><td>Histórico de tudo: criação, entrega, devolução, auditoria.</td><td>Duplamente polimórfica: item e alvo; <code>created_by</code> → <code>users</code>.</td></tr>
+<tr><td><code>maintenances</code></td><td>Reparos, com custo e datas.</td><td>Polimórfica (na prática, <code>assets</code>); N:1 com <code>suppliers</code>.</td></tr>
+</table>
+<p class="legenda">Tabela 1 – Tabelas principais</p>
+
+<h1>4 Etapa 3 — Análise crítica</h1>
+<p>Escolhemos três pontos e provamos cada um com testes no banco real (<code>sql/02_evidencias_analise.sql</code>). Os testes rodam dentro de uma transação com <code>ROLLBACK</code>, então nada é alterado de verdade.</p>
+<table>
+<tr><th style="width:20%">Ponto</th><th style="width:40%">O que testamos</th><th>Resultado</th></tr>
+<tr><td><b>1. Sem chave estrangeira</b></td><td>Criar um ativo com modelo 999999; apagar o modelo 1, que tinha 79 ativos.</td><td>O banco aceitou os dois: <b>80 ativos órfãos</b>.</td></tr>
+<tr><td><b>2. Faltam UNIQUE e CHECK</b></td><td>Repetir a etiqueta PAT-000001 e o login <code>lalves</code>; custo -5000; status pronto + pendente + arquivado.</td><td>O banco aceitou <b>os quatro</b>.</td></tr>
+<tr><td><b>3. Dado copiado em dois lugares</b></td><td>Mudar só uma das cópias de: contador de saídas, empresa do usuário, tipo de manutenção.</td><td>Ficaram diferentes: <b>8 ≠ 0</b>, <b>empresa 4 ≠ 3</b>, <b>Calibration ≠ Repair</b>.</td></tr>
+</table>
+<p class="legenda">Tabela 2 – Testes da análise crítica</p>
+<h2>4.1 Ponto 1 — Chaves estrangeiras</h2>
+<ul>
+  <li>O banco inteiro tem <b>1 FK em 64 tabelas</b>; a integridade fica só no código PHP.</li>
+  <li><b>ON DELETE:</b> sem FK, o banco não faz nada. A aplicação usa <i>soft delete</i> (<code>deleted_at</code>) para não apagar linhas, mas uma exclusão física por SQL gera órfãos sem aviso.</li>
+  <li><b>34 colunas</b> são <code>INT</code> apontando para PKs <code>INT UNSIGNED</code>; o MySQL exige tipos iguais, então nem daria para criar as FKs sem corrigir isso.</li>
+  <li>O padrão <b>polimórfico</b> (<code>assigned_to</code> aponta para tabelas diferentes conforme o texto em <code>assigned_type</code>) não pode ser protegido por FK.</li>
+</ul>
+<h2>4.2 Ponto 2 — Restrições e tipos</h2>
+<ul>
+  <li>Etiqueta de patrimônio, login e e-mail só são únicos por validação no PHP; não há nenhum <code>CHECK</code> nas 15 tabelas.</li>
+  <li>O status usa três booleanos (<code>deployable</code>, <code>pending</code>, <code>archived</code>) que podem ficar todos ligados.</li>
+  <li><b>90 colunas são <code>VARCHAR(191)</code></b>: herança do MySQL 5.6, cujo índice aceitava até 767 bytes (191 × 4 bytes = 764). No MySQL 8 o limite é 3.072, então o número perdeu o sentido.</li>
+</ul>
+<h2>4.3 Ponto 3 — Redundância</h2>
+<ul>
+  <li><b>Contadores</b> (<code>checkout_counter</code>, <code>checkin_counter</code>) repetem o que dá para contar em <code>action_logs</code>; só o PHP os atualiza, sem <i>trigger</i>.</li>
+  <li><code>users.legacy_company_id</code> repete a tabela <code>company_user</code>; o próprio código a chama de "mirror".</li>
+  <li><code>maintenances</code> guarda o tipo como texto e como FK; <code>assets.archived</code> repete o status.</li>
+  <li>São restos de <b>513 <i>migrations</i></b> acumuladas desde 2012.</li>
+</ul>
+<p><b>Charset:</b> todas as tabelas usam <code>utf8mb4</code>, que guarda acentos e emoji (testamos "Celular reserva 📱": 17 caracteres, 20 bytes).</p>
+
+<h1>5 Etapa 4 — Carga de dados</h1>
+<p>Escrevemos <code>carga/gerar_dados.py</code> (Python + Faker <code>pt_BR</code>). Ele gera cerca de 31 mil linhas em uns 3 segundos.</p>
+<table>
+<tr><th>assets</th><th>action_logs</th><th>users</th><th>maintenances</th><th>models</th><th>demais cadastros</th></tr>
+<tr><td class="n">4.000</td><td class="n">26.472</td><td class="n">601</td><td class="n">720</td><td class="n">55</td><td class="n">168</td></tr>
+</table>
+<p class="legenda">Tabela 3 – Linhas geradas</p>
+<ul>
+  <li><b>Reproduzível:</b> seed fixa (2026). Recarregamos do zero e as consultas deram o mesmo resultado.</li>
+  <li><b>Coerente:</b> cada ativo tem um histórico em ordem (criado, entregue, devolvido, auditado), e o estado de hoje sai dele. Os contadores batem com o histórico: <b>0 divergências</b>.</li>
+  <li><b>Fictício:</b> nomes do Faker, e-mails <code>@example.com</code>, empresas inventadas.</li>
+</ul>
+
+<h1>6 Etapa 5 — Consultas e visões</h1>
+<p>O SQL completo está em <code>sql/03_consultas.sql</code> e <code>sql/04_visoes.sql</code>; as saídas, em <code>evidencias/</code>.</p>
+<table>
+<tr><th style="width:5%">#</th><th style="width:32%">Pergunta</th><th style="width:22%">Tipo</th><th>Resultado</th></tr>
+<tr><td>C1</td><td>Onde está o dinheiro do patrimônio (por categoria e fabricante)?</td><td>INNER JOIN + GROUP BY (COUNT, SUM, AVG)</td><td>Servidores Lenovo lideram: 197 un., R$ 7,52 mi.</td></tr>
+<tr><td>C2</td><td>Quem está sem nenhum equipamento, por departamento?</td><td>LEFT JOIN + GROUP BY</td><td>6 de 572 colaboradores; 2 no Atendimento.</td></tr>
+<tr><td>C3</td><td>Que ativos já gastaram mais de 30% do valor em manutenção?</td><td>Subconsulta no FROM</td><td>84 ativos; o pior (PAT-003272) gastou 55,3%.</td></tr>
+<tr><td>C4</td><td>Que 10 garantias vencem primeiro nos próximos 90 dias?</td><td>WHERE + ORDER BY + LIMIT</td><td>A primeira vence em 30/11/2026 (tablet PAT-000160).</td></tr>
+<tr><td>C5</td><td>Que modelos são mais usados que a média?</td><td>Subconsulta no HAVING</td><td>31 de 55 modelos (média 45,73).</td></tr>
+<tr><td>V1</td><td><code>vw_ativos_detalhados</code>: ficha completa do ativo</td><td>VIEW com 4 INNER + 5 LEFT JOIN</td><td>2.474 com colaborador, 1.435 disponíveis, 41 em locais.</td></tr>
+<tr><td>V2</td><td><code>vw_patrimonio_por_departamento</code>: painel por setor</td><td>VIEW com GROUP BY e subconsultas</td><td>Diretoria lidera em valor em uso (R$ 2,32 mi); Comercial, em valor por pessoa (R$ 48,7 mil).</td></tr>
+</table>
+<p class="legenda">Tabela 4 – Consultas e visões</p>
+<h2>6.1 SQL das consultas</h2>
+<pre>-- C1
+SELECT c.name, mf.name, COUNT(*) qtd, SUM(a.purchase_cost) valor, ROUND(AVG(a.purchase_cost),2) medio
+FROM assets a
+JOIN models m ON m.id = a.model_id JOIN categories c ON c.id = m.category_id
+JOIN manufacturers mf ON mf.id = m.manufacturer_id JOIN status_labels s ON s.id = a.status_id
+WHERE a.deleted_at IS NULL AND s.archived = 0
+GROUP BY c.name, mf.name ORDER BY valor DESC LIMIT 10;
+
+-- C2
+SELECT d.name, COUNT(DISTINCT u.id) colaboradores,
+       COUNT(DISTINCT CASE WHEN a.id IS NULL THEN u.id END) sem_equipamento
+FROM users u
+LEFT JOIN departments d ON d.id = u.department_id
+LEFT JOIN assets a ON a.assigned_to = u.id AND a.assigned_type = 'App\\Models\\User' AND a.deleted_at IS NULL
+WHERE u.deleted_at IS NULL AND u.id &gt; 1
+GROUP BY d.name ORDER BY sem_equipamento DESC;
+
+-- C3
+SELECT a.asset_tag, a.purchase_cost, gm.total, ROUND(100 * gm.total / a.purchase_cost, 1) pct
+FROM assets a
+JOIN (SELECT item_id, SUM(cost) total FROM maintenances
+      WHERE item_type = 'App\\Models\\Asset' AND deleted_at IS NULL GROUP BY item_id) gm ON gm.item_id = a.id
+WHERE a.deleted_at IS NULL AND gm.total &gt; 0.30 * a.purchase_cost
+ORDER BY pct DESC;
+
+-- C4
+SELECT a.asset_tag, CONCAT(u.first_name, ' ', u.last_name) responsavel,
+       DATE_ADD(a.purchase_date, INTERVAL a.warranty_months MONTH) fim_garantia
+FROM assets a
+JOIN users u ON u.id = a.assigned_to AND a.assigned_type = 'App\\Models\\User'
+WHERE a.deleted_at IS NULL
+  AND DATE_ADD(a.purchase_date, INTERVAL a.warranty_months MONTH)
+      BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 90 DAY)
+ORDER BY fim_garantia, a.asset_tag LIMIT 10;
+
+-- C5
+SELECT m.name, COUNT(*) em_uso
+FROM assets a JOIN models m ON m.id = a.model_id
+WHERE a.deleted_at IS NULL AND a.assigned_to IS NOT NULL
+GROUP BY m.id, m.name
+HAVING COUNT(*) &gt; (SELECT AVG(qtd) FROM (SELECT COUNT(*) qtd FROM assets
+                   WHERE deleted_at IS NULL AND assigned_to IS NOT NULL GROUP BY model_id) x)
+ORDER BY em_uso DESC, m.name;</pre>
+<p><b>Por que essas escolhas:</b> na C2 o <code>LEFT JOIN</code> é o que faz aparecer quem não tem equipamento (com <code>INNER JOIN</code> essas pessoas sumiriam). Na C3 a subconsulta soma as manutenções antes da junção, para não repetir custo. As visões escondem as junções e o polimorfismo: quem usa a V1 escreve só <code>WHERE responsavel = '...'</code>.</p>
+<h2>6.2 Conferência</h2>
+<p>Recalculamos cada resultado por outro caminho (<code>sql/05_conferencia.sql</code>), e todos bateram:</p>
+<ul>
+  <li><b>C1:</b> Servidor/HP recontado só com subconsultas <code>IN</code>: 73 ativos, R$ 2.894.386,11.</li>
+  <li><b>C2:</b> os 2 do Atendimento achados de novo com <code>NOT EXISTS</code>.</li>
+  <li><b>C3:</b> manutenções do PAT-003272 somadas à mão: 630,57 + 496,38 = 1.126,95, ou 55,3% de 2.037,62.</li>
+  <li><b>C4:</b> PAT-000160 comprado em 30/11/2024 + 24 meses = 30/11/2026.</li>
+  <li><b>C5:</b> 2.515 ativos em uso ÷ 55 modelos = 45,73.</li>
+  <li><b>V1 × V2:</b> 2.474 com colaborador nas duas.</li>
+</ul>
+
+<h1>7 Etapa 6 — Proposta de melhoria</h1>
+<p>Propomos que o próprio banco proteja os dados no núcleo do patrimônio. O DDL está em <code>sql/06_proposta_melhoria.sql</code>; aplicamos numa cópia do banco e repetimos os ataques da análise crítica (<code>sql/07_testes_proposta.sql</code>).</p>
+<table>
+<tr><th style="width:24%">O que era</th><th style="width:38%">Como fica</th><th>Teste</th></tr>
+<tr><td>Ativo → modelo só por convenção</td><td><code>FOREIGN KEY ... ON DELETE RESTRICT</code></td><td>Modelo inexistente: erro 1452. Apagar modelo em uso: erro 1451.</td></tr>
+<tr><td>Etiqueta podia repetir</td><td><code>UNIQUE</code> só entre ativos não excluídos (coluna gerada)</td><td>Duplicar: erro 1062. Reusar etiqueta de ativo excluído: continua permitido.</td></tr>
+<tr><td>Custo e datas sem regra</td><td><code>CHECK</code> (custo ≥ 0, garantia 0–120 meses, conclusão ≥ início)</td><td>Custo negativo e data invertida: erro 3819.</td></tr>
+<tr><td>Custódia polimórfica</td><td>3 colunas com FK + <code>CHECK</code> de no máximo um responsável</td><td>Dois responsáveis: erro 3819.</td></tr>
+<tr><td>Status em 3 booleanos</td><td>1 <code>ENUM</code></td><td>—</td></tr>
+<tr><td>Contadores e cópias</td><td>Removidos; contadores calculados por visão</td><td>Visão dá os mesmos valores (8 = 8).</td></tr>
+</table>
+<p class="legenda">Tabela 5 – Proposta e testes</p>
+<pre>ALTER TABLE assets
+  MODIFY model_id INT UNSIGNED NOT NULL,
+  ADD COLUMN ativo_flag TINYINT AS (IF(deleted_at IS NULL, 1, NULL)) VIRTUAL,
+  ADD CONSTRAINT uq_assets_asset_tag_ativo UNIQUE (asset_tag, ativo_flag),
+  ADD CONSTRAINT ck_assets_custo CHECK (purchase_cost IS NULL OR purchase_cost &gt;= 0),
+  ADD CONSTRAINT fk_assets_model FOREIGN KEY (model_id) REFERENCES models (id) ON DELETE RESTRICT;</pre>
+<p class="sem"><b>Trade-offs:</b></p>
+<ul>
+  <li><b>FKs:</b> o banco protege os dados venha a escrita de onde vier. Custam uma checagem a mais por escrita e exigem limpar os órfãos antes.</li>
+  <li><b>RESTRICT, não CASCADE:</b> CASCADE apagaria ativos e histórico junto com o modelo; RESTRICT obriga a realocar antes.</li>
+  <li><b>Fim do polimorfismo:</b> ganhamos FK real, mas um novo tipo de custódia exige <code>ALTER TABLE</code> e o código PHP teria que mudar. O MySQL proíbe <code>CHECK</code> em colunas de FK com <code>SET NULL</code>/<code>CASCADE</code>, por isso essas usam <code>RESTRICT</code>.</li>
+  <li><b>Contadores por visão:</b> acabam as divergências, mas cada listagem faz um <code>GROUP BY</code>; se ficar lento, um <i>trigger</i> resolve.</li>
+</ul>
+
+<h1>8 O que a plataforma fez bem e o que faríamos diferente</h1>
+<table>
+<tr><th style="width:50%">Fez bem</th><th>Faríamos diferente</th></tr>
+<tr><td>Esquema versionado em 513 <i>migrations</i>: toda instalação chega ao mesmo banco.</td><td>Declarar as FKs, com tipos iguais aos das PKs e <code>ON DELETE</code> explícito.</td></tr>
+<tr><td>Histórico completo em <code>action_logs</code>, com 12 índices.</td><td><code>UNIQUE</code> em etiqueta, login e e-mail; <code>CHECK</code> em valores e prazos.</td></tr>
+<tr><td><code>utf8mb4</code> em todas as tabelas.</td><td>FKs reais no lugar do polimorfismo no núcleo.</td></tr>
+<tr><td><i>Soft delete</i> preserva o histórico para auditoria.</td><td>Um lugar só para cada dado; status como <code>ENUM</code>.</td></tr>
+</table>
+<p class="legenda">Tabela 6 – Avaliação final</p>
+<p>Em resumo: o Snipe-IT segue o estilo "o banco guarda, a aplicação garante". Funciona enquanto tudo passa pelo PHP, mas deixa no código responsabilidades que o SGBD cumpriria melhor.</p>
+
+<h1>9 Repositório e fontes</h1>
+<p>O repositório <a href="https://github.com/davidncohen/projeto-bd-snipe-it" style="color:#000;white-space:nowrap"><b>https://github.com/davidncohen/projeto-bd-snipe-it</b></a> tem o ambiente (<code>docker-compose.yml</code>, <code>.env.exemplo</code>, <code>scripts/</code>), a carga (<code>carga/</code>), os SQL (<code>sql/01</code> a <code>sql/07</code>), o diagrama (<code>docs/</code>) e a saída de cada script e os prints da execução no Windows (<code>evidencias/</code>). O passo a passo está no <code>README.md</code>.</p>
+<ul>
+<li>SNIPE-IT. Documentação oficial. Disponível em: https://snipe-it.readme.io/docs.</li>
+<li>SNIPE-IT. Código-fonte v8.8.4. Disponível em: https://github.com/grokability/snipe-it/tree/v8.8.4.</li>
+<li>ORACLE. MySQL 8.0 Reference Manual. Disponível em: https://dev.mysql.com/doc/refman/8.0/en/.</li>
+<li>FAKER. Documentação. Disponível em: https://faker.readthedocs.io.</li>
+</ul>
+
+</body>
+</html>
